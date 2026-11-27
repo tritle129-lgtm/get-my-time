@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The 2027 HG calendar</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="A free 2027 calendar from Get My Time: 12 lock-screen wallpapers and a planner to print, in English and Thai.">
+<!-- GIFT1 (docs/marketing/GIFT1-follow-comment.md): the gift page, sent by DM only (never in a bio or the sitemap,
+     noindex). Files come from tool/make_gift1_calendar.js. Goal: GMT known and liked, no sale: one soft line at the end. -->
+<style>
+  :root { --bg: #FFF8F1; --card: #F7EBDD; --text: #2B2023; --muted: #6B5A50; --button: #0E7C86; --on-button: #ffffff; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #1E1719; --card: #2B2023; --text: #F7EBDD; --muted: #C9B6A6; --button: #16A9B5; --on-button: #1E1719; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Thai", sans-serif; }
+  main { max-width: 720px; margin: 0 auto; padding: 32px 16px 48px; text-align: center; }
+  .lang { display: inline-flex; gap: 6px; background: var(--card); border-radius: 20px; padding: 4px; }
+  .lang button { border: 0; border-radius: 16px; padding: 6px 16px; font: inherit; background: none; color: var(--text); cursor: pointer; }
+  .lang button.on { background: var(--button); color: var(--on-button); }
+  h1 { font-size: 1.6rem; margin: 20px 0 4px; }
+  .lead { color: var(--muted); margin: 0 0 24px; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 0 0 12px; }
+  @media (min-width: 600px) { .grid { grid-template-columns: repeat(4, 1fr); } }
+  .grid a { display: block; border-radius: 14px; overflow: hidden; background: var(--card); }
+  .grid img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: 50% 62%; }
+  .how { color: var(--muted); font-size: 0.95rem; margin: 0 0 24px; }
+  .dl { display: block; padding: 14px 16px; margin: 0 0 12px; border-radius: 14px; background: var(--button);
+        color: var(--on-button); font-weight: 600; text-decoration: none; }
+  .dl.alt { background: var(--card); color: var(--text); }
+  .soft { margin-top: 36px; color: var(--muted); font-size: 0.95rem; }
+  .soft img { width: 40px; height: 40px; border-radius: 10px; vertical-align: middle; margin-right: 6px; }
+  .soft a { color: var(--button); }
+</style>
+</head>
+<body>
+<main>
+  <div class="lang"><button id="b-en">English 2027</button><button id="b-th">ไทย 2570</button></div>
+  <h1 id="h"></h1>
+  <p class="lead" id="lead"></p>
+  <div class="grid" id="grid"></div>
+  <p class="how" id="how"></p>
+  <a class="dl" id="zip" download></a>
+  <a class="dl alt" id="pdf" download></a>
+  <p class="soft"><img src="icon.png" alt=""><span id="soft"></span> <a id="get" href="../get/?s=gift1"></a></p>
+</main>
+<script>
+  (function () {
+    var T = {
+      en: { year: "2027", h: "Your 2027 calendar", lead: "Who will you give your time to this year?",
+        how: "Tap a month, then hold the picture and save it. Set it as your lock screen.",
+        zip: "All 12 wallpapers (ZIP)", pdf: "Planner to print (A4 PDF)",
+        soft: "Made with care by Get My Time.", get: "The app is free too.",
+        months: ["January","February","March","April","May","June","July","August","September","October","November","December"] },
+      th: { year: "2570", h: "ปฏิทินปี 2570 ของคุณ", lead: "ปีนี้ เวลาของคุณจะเป็นของใคร",
+        how: "แตะเดือนที่ชอบ กดค้างที่รูปแล้วบันทึก ตั้งเป็นหน้าล็อกได้เลย",
+        zip: "วอลเปเปอร์ครบ 12 เดือน (ZIP)", pdf: "แพลนเนอร์ไว้ปริ้นต์ (A4 PDF)",
+        soft: "ทำด้วยใจจาก Get My Time", get: "แอปก็ใช้ฟรีเหมือนกัน",
+        months: ["มกราคม","กุมภาพันธ์","มีนาคม","เมษายน","พฤษภาคม","มิถุนายน","กรกฎาคม","สิงหาคม","กันยายน","ตุลาคม","พฤศจิกายน","ธันวาคม"] }
+    };
+    function set(k) {
+      var t = T[k], g = document.getElementById("grid"), h = "";
+      document.documentElement.lang = k;
+      for (var m = 1; m <= 12; m++) {
+        var f = k + "/" + t.year + "-" + (m < 10 ? "0" : "") + m + ".png";
+        h += '<a href="' + f + '" download><img src="' + f + '" alt="' + t.months[m - 1] + " " + t.year + '" loading="lazy"></a>';
+      }
+      g.innerHTML = h;
+      ["h", "lead", "how", "soft", "get"].forEach(function (i) { document.getElementById(i).textContent = t[i]; });
+      var z = document.getElementById("zip"), p = document.getElementById("pdf");
+      z.textContent = t.zip; z.href = "GetMyTime-wallpapers-" + t.year + "-" + k.toUpperCase() + ".zip";
+      p.textContent = t.pdf; p.href = "GetMyTime-calendar-" + t.year + "-" + k.toUpperCase() + ".pdf";
+      document.getElementById("b-en").className = k === "en" ? "on" : "";
+      document.getElementById("b-th").className = k === "th" ? "on" : "";
+    }
+    document.getElementById("b-en").onclick = function () { set("en"); };
+    document.getElementById("b-th").onclick = function () { set("th"); };
+    set(/^th/i.test(navigator.language || "") ? "th" : "en");
+  })();
+</script>
+</body>
+</html>
