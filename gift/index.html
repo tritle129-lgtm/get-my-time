@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The 2027 HG calendar</title>
 <meta name="robots" content="noindex">
-<meta name="description" content="A free 2027 calendar from Get My Time: 12 lock-screen wallpapers and a planner to print, in English and Thai.">
+<meta name="description" content="Two free gifts from Get My Time: a 2027 calendar (12 lock-screen wallpapers and a planner to print) and a guide to make a short clip with AI, in English and Thai.">
 <!-- GIFT1 (docs/marketing/GIFT1-follow-comment.md): the gift page, sent by DM only (never in a bio or the sitemap,
      noindex). Files come from tool/make_gift1_calendar.js. Goal: GMT known and liked, no sale: one soft line at the end. -->
 <style>
@@ -29,6 +29,7 @@
   .dl { display: block; padding: 14px 16px; margin: 0 0 12px; border-radius: 14px; background: var(--button);
         color: var(--on-button); font-weight: 600; text-decoration: none; }
   .dl.alt { background: var(--card); color: var(--text); }
+  h2 { font-size: 1.3rem; margin: 40px 0 4px; }
   .soft { margin-top: 36px; color: var(--muted); font-size: 0.95rem; }
   .soft img { width: 40px; height: 40px; border-radius: 10px; vertical-align: middle; margin-right: 6px; }
   .soft a { color: var(--button); }
@@ -43,6 +44,9 @@
   <p class="how" id="how" style="margin-top:28px"></p>
   <div class="grid" id="grid"></div>
   <a class="dl alt" id="zip" download></a>
+  <h2 id="h2"></h2>
+  <p class="lead" id="lead2"></p>
+  <a class="dl" id="guide" download></a>
   <p class="soft"><img src="icon.png" alt=""><span id="soft"></span> <a id="get" href="../get/?s=gift1"></a></p>
 </main>
 <script>
@@ -51,11 +55,13 @@
       en: { year: "2027", h: "Where does your time go?", lead: "A 2027 calendar to see it: each day, how it felt and who or what got your time.",
         how: "Lock-screen wallpapers: tap a month, hold the picture, save it.",
         zip: "All 12 wallpapers (ZIP)", pdf: "Planner PDF: GoodNotes or print",
+        h2: "Gift 2: make a clip like ours with AI", lead2: "7 steps with free apps and prompts to copy. About one hour.", guide: "Clip guide PDF",
         soft: "Made with care by Get My Time.", get: "The app is free too.",
         months: ["January","February","March","April","May","June","July","August","September","October","November","December"] },
       th: { year: "2570", h: "เวลาของคุณไปอยู่กับใคร", lead: "ปฏิทิน 2570 ที่ช่วยให้เห็น ทุกวันได้จดว่ารู้สึกยังไง และให้เวลากับอะไร",
         how: "วอลเปเปอร์หน้าล็อก: แตะเดือนที่ชอบ กดค้างที่รูปแล้วบันทึก",
         zip: "วอลเปเปอร์ครบ 12 เดือน (ZIP)", pdf: "แพลนเนอร์ PDF: ใช้กับ GoodNotes หรือปริ้นต์",
+        h2: "ของขวัญชิ้นที่ 2: ทำคลิปแบบของเราด้วย AI", lead2: "7 ขั้น ใช้แอปฟรี มีพรอมต์ให้ก๊อป ประมาณ 1 ชั่วโมง", guide: "คู่มือทำคลิป PDF",
         soft: "ทำด้วยใจจาก Get My Time", get: "แอปก็ใช้ฟรีเหมือนกัน",
         months: ["มกราคม","กุมภาพันธ์","มีนาคม","เมษายน","พฤษภาคม","มิถุนายน","กรกฎาคม","สิงหาคม","กันยายน","ตุลาคม","พฤศจิกายน","ธันวาคม"] }
     };
@@ -67,10 +73,12 @@
         h += '<a href="' + f + '" download><img src="' + f + '" alt="' + t.months[m - 1] + " " + t.year + '" loading="lazy"></a>';
       }
       g.innerHTML = h;
-      ["h", "lead", "how", "soft", "get"].forEach(function (i) { document.getElementById(i).textContent = t[i]; });
+      ["h", "lead", "how", "h2", "lead2", "soft", "get"].forEach(function (i) { document.getElementById(i).textContent = t[i]; });
       var z = document.getElementById("zip"), p = document.getElementById("pdf");
       z.textContent = t.zip; z.href = "GetMyTime-wallpapers-" + t.year + "-" + k.toUpperCase() + ".zip";
       p.textContent = t.pdf; p.href = "GetMyTime-calendar-" + t.year + "-" + k.toUpperCase() + ".pdf";
+      var gd = document.getElementById("guide");
+      gd.textContent = t.guide; gd.href = "GetMyTime-clip-guide-" + k.toUpperCase() + ".pdf";
       document.getElementById("b-en").className = k === "en" ? "on" : "";
       document.getElementById("b-th").className = k === "th" ? "on" : "";
     }
