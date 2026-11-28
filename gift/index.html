@@ -40,13 +40,14 @@
   <div class="lang"><button id="b-en">English 2027</button><button id="b-th">ไทย 2570</button></div>
   <h1 id="h"></h1>
   <p class="lead" id="lead"></p>
-  <a class="dl" id="pdf" download></a>
+  <a class="dl" id="pdf"></a>
   <p class="how" id="how" style="margin-top:28px"></p>
+  <p class="how" id="inapp" hidden></p>
   <div class="grid" id="grid"></div>
   <a class="dl alt" id="zip" download></a>
   <h2 id="h2"></h2>
   <p class="lead" id="lead2"></p>
-  <a class="dl" id="guide" download></a>
+  <a class="dl" id="guide"></a>
   <p class="soft"><img src="icon.png" alt=""><span id="soft"></span> <a id="get" href="../get/?s=gift1"></a></p>
 </main>
 <script>
@@ -54,12 +55,14 @@
     var T = {
       en: { year: "2027", h: "Where does your time go?", lead: "A 2027 calendar to see it: each day, how it felt and who or what got your time.",
         how: "Lock-screen wallpapers: tap a month, hold the picture, save it.",
+        inapp: "In Instagram and it won't save? Tap ··· at the top, then Open in browser.",
         zip: "All 12 wallpapers (ZIP)", pdf: "Planner PDF: GoodNotes or print",
         h2: "Gift 2: make a clip like ours with AI", lead2: "7 steps with free apps and prompts to copy. About one hour.", guide: "Clip guide PDF",
         soft: "Made with care by Get My Time.", get: "The app is free too.",
         months: ["January","February","March","April","May","June","July","August","September","October","November","December"] },
       th: { year: "2570", h: "เวลาของคุณไปอยู่กับใคร", lead: "ปฏิทิน 2570 ที่ช่วยให้เห็น ทุกวันได้จดว่ารู้สึกยังไง และให้เวลากับอะไร",
         how: "วอลเปเปอร์หน้าล็อก: แตะเดือนที่ชอบ กดค้างที่รูปแล้วบันทึก",
+        inapp: "เปิดในไอจีแล้วบันทึกไม่ได้? แตะ ··· ด้านบน แล้วเลือกเปิดในเบราว์เซอร์",
         zip: "วอลเปเปอร์ครบ 12 เดือน (ZIP)", pdf: "แพลนเนอร์ PDF: ใช้กับ GoodNotes หรือปริ้นต์",
         h2: "ของขวัญชิ้นที่ 2: ทำคลิปแบบของเราด้วย AI", lead2: "7 ขั้น ใช้แอปฟรี มีพรอมต์ให้ก๊อป ประมาณ 1 ชั่วโมง", guide: "คู่มือทำคลิป PDF",
         soft: "ทำด้วยใจจาก Get My Time", get: "แอปก็ใช้ฟรีเหมือนกัน",
@@ -70,9 +73,10 @@
       document.documentElement.lang = k;
       for (var m = 1; m <= 12; m++) {
         var f = k + "/" + t.year + "-" + (m < 10 ? "0" : "") + m + ".png";
-        h += '<a href="' + f + '" download><img src="' + f + '" alt="' + t.months[m - 1] + " " + t.year + '" loading="lazy"></a>';
+        h += '<a href="' + f + '"><img src="' + f + '" alt="' + t.months[m - 1] + " " + t.year + '" loading="lazy"></a>';
       }
       g.innerHTML = h;
+      var ia = document.getElementById("inapp"); ia.textContent = t.inapp; ia.hidden = !/Instagram|FBAN|FBAV/.test(navigator.userAgent || "");
       ["h", "lead", "how", "h2", "lead2", "soft", "get"].forEach(function (i) { document.getElementById(i).textContent = t[i]; });
       var z = document.getElementById("zip"), p = document.getElementById("pdf");
       z.textContent = t.zip; z.href = "GetMyTime-wallpapers-" + t.year + "-" + k.toUpperCase() + ".zip";
