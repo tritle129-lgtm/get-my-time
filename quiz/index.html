@@ -234,6 +234,9 @@ var fx = null;
 
 function store(k, v){ try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) {} return null; }
 function detect(){
+  // A link can ask for a language (site pages link quiz/?lang=en or ?lang=th); it counts as the visitor's choice.
+  var m = /[?&]lang=(en|ja|th|zh)\b/.exec(location.search);
+  if (m) { store('gmt_quiz_lang', m[1]); return m[1]; }
   var saved = store('gmt_quiz_lang');
   if (saved && LANGS.indexOf(saved) >= 0) return saved;
   var l = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'en']);
