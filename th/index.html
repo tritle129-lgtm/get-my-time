@@ -61,6 +61,10 @@ p{margin:0 0 14px}
 .c{text-align:center}.c .lead{margin-left:auto;margin-right:auto}
 .button{display:inline-flex;align-items:center;justify-content:center;background:var(--button);color:var(--on-button);font:600 1.1rem/1 inherit;font-family:inherit;text-decoration:none;padding:18px 34px;border-radius:99px;min-height:56px;border:0;cursor:pointer;transition:transform .2s}
 .button:hover{transform:scale(1.03)}
+.button.out{background:transparent;color:var(--link);box-shadow:inset 0 0 0 2px var(--button)}
+.acts{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+@media(max-width:520px){.acts .button{width:100%}}
+.quizcard .qc .go{margin:10px 0 0}
 .button.ghost{background:transparent;color:var(--link);box-shadow:inset 0 0 0 2px var(--link)}
 :focus-visible{outline:3px solid var(--ring);outline-offset:3px}
 section{padding:clamp(72px,14vh,150px) 0}
@@ -173,7 +177,7 @@ html{scroll-behavior:auto}
 <img class="hg" src="../img/hg_calm.png" alt="" width="220" height="220">
 <h1>เอาเวลาตอนเย็นของคุณคืนมา</h1>
 <p class="lead">ไถเพลินจนหมดไปอีกชั่วโมง? GMT ให้คุณพักหายใจ 10 วินาทีก่อนเปิดแอป บอกว่าเวลานั้นมีค่าเท่าไร และหยุดแอปเมื่อครบเวลาที่ตั้งไว้</p>
-<p><a class="button" href="../get/">โหลดแอป</a></p>
+<p class="acts"><a class="button" href="../get/">โหลดแอป</a><a class="button out" href="../quiz/?lang=th">เล่นควิซนิทาน</a></p>
 <p class="small">เริ่มใช้ฟรี ไม่ต้องสมัครบัญชี ข้อมูลอยู่ในมือถือของคุณ (แอปมีทั้งภาษาไทยและอังกฤษ)</p>
 </div></section>
 <section><div class="wrap">
@@ -272,7 +276,7 @@ html{scroll-behavior:auto}
 <h3>ข้อมูลของฉันอยู่ที่ไหน</h3>
 <p>อยู่ในมือถือของคุณ GMT ไม่ต้องใช้บัญชี และไม่ส่งข้อมูลออกไปไหน</p>
 </div></section>
-<section class="quizcard pt0"><div class="wrap narrow"><a class="qc" href="../quiz/?lang=th"><strong>คุณคือสัตว์น้อยตัวไหนของเวลา?</strong><span>ควิซนิทานสบายๆ ผ่านหนึ่งวันของคุณ</span><span class="go">เล่นควิซนิทาน →</span></a></div></section>
+<section class="quizcard pt0"><div class="wrap narrow"><div class="qc"><strong>คุณคือสัตว์น้อยตัวไหนของเวลา?</strong><span>ควิซนิทานสบายๆ ผ่านหนึ่งวันของคุณ</span><p class="go"><a class="button out" href="../quiz/?lang=th">เล่นควิซนิทาน</a></p></div></div></section>
 <section class="fromblog pt0"><div class="wrap narrow">
 <h2 class="h2s">จากบล็อก</h2><ul>
 <li><a href="../th/blog/mornings-let-the-first-face-you-see-be-a-person/">ตื่นเช้า เห็นหน้าคน ก่อน⁠หน้า⁠จอ</a></li>

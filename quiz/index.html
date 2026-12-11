@@ -169,6 +169,7 @@ body:not([data-tod=day]) .btn.ghost,body:not([data-tod=day]) footer a{color:#F6E
 .sheet{position:fixed;inset:0;z-index:70;background:rgba(20,16,40,.72);display:flex;align-items:center;justify-content:center;padding:16px}
 .sheetin{background:#FFF8EA;border-radius:20px;padding:14px;max-width:420px;width:100%;max-height:100%;overflow:auto;display:grid;gap:10px;text-align:center;color:#3b2d20}
 .sheetin img{width:100%;height:auto;border-radius:12px;-webkit-touch-callout:default}
+.sheetin h2{margin:6px 0 0;font-size:1.3rem}.sheetin p{margin:0 0 6px}
 body .sheetin .btn.ghost{color:#6d5a45}
 .spin{width:18px;height:18px;border-radius:50%;border:3px solid rgba(60,40,10,.25);border-top-color:#3b2d20;animation:spin2 .8s linear infinite}
 @keyframes spin2{to{transform:rotate(360deg)}}
@@ -190,6 +191,7 @@ noscript p{position:relative;z-index:3;text-align:center;padding:30px 16px}
     <div class="menu" id="langMenu" role="group"></div>
   </div>
   <div class="hr">
+    <button class="chip sq" id="rstBtn" type="button" hidden></button>
     <button class="chip sq" id="sndBtn" type="button" aria-pressed="true"></button>
     <svg id="hg" viewBox="0 0 40 52" aria-hidden="true">
       <defs><clipPath id="hgclip"><path d="M7 4H33V9C33 20 24 22 22 26C24 30 33 32 33 43V48H7V43C7 32 16 30 18 26C16 22 7 20 7 9Z"/></clipPath>
@@ -208,7 +210,7 @@ noscript p{position:relative;z-index:3;text-align:center;padding:30px 16px}
 <div id="toast" role="status" aria-live="polite"></div>
 <noscript><p>Please open this page in a browser that runs scripts. <a href="../">Get My Time</a></p></noscript>
 <script src="copy.js"></script>
-<script src="art.js"></script><script src="art2a.js"></script><script src="art2b.js"></script><script src="art2c.js"></script>
+<script src="art.js"></script><script src="art2a.js"></script><script src="art2b.js"></script><script src="art2c.js"></script><script src="art3a.js"></script><script src="art3b.js"></script><script src="art3c.js"></script><script src="art3d.js"></script>
 <script>
 /*SCORE*/
 function scoreAnswers(answers, weights, animalOrder, tieOrder){
@@ -527,6 +529,7 @@ var FLAGS = {
 };
 var SOUND_ON = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3b2d20" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5H8L13 5.5V18.5L8 14.5H4Z" fill="#F2CE72"/><path d="M16.5 9C17.8 10.4 17.8 13.6 16.5 15M19 6.5C21.6 9.2 21.6 14.8 19 17.5"/></svg>';
 var SOUND_OFF = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3b2d20" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5H8L13 5.5V18.5L8 14.5H4Z" fill="#E7DCC4"/><path d="M17 9.5L22 14.5M22 9.5L17 14.5"/></svg>';
+var RESTART_ICON = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3b2d20" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 12A6.5 6.5 0 1 0 8 6.9"/><path d="M8.6 3.2L8 6.9L11.8 7.6" fill="none"/></svg>';
 function paintHeader(){
   var u = U();
   $('langBtn').innerHTML = FLAGS[S.lang] + '<span></span>';
@@ -542,6 +545,7 @@ function paintHeader(){
   var sb = $('sndBtn'); sb.innerHTML = S.sound ? SOUND_ON : SOUND_OFF;
   sb.setAttribute('aria-pressed', String(S.sound)); sb.setAttribute('aria-label', S.sound ? u.soundOn : u.soundOff);
   $('homeLink').textContent = u.footerHome;
+  var rb = $('rstBtn'); rb.innerHTML = RESTART_ICON; rb.setAttribute('aria-label', u.restart); rb.title = u.restart;
 }
 function closeMenu(){ $('langMenu').classList.remove('open'); $('langBtn').setAttribute('aria-expanded', 'false'); }
 $('langBtn').addEventListener('click', function(e){
@@ -551,6 +555,22 @@ document.addEventListener('click', function(e){ if (!e.target.closest || !e.targ
 document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeMenu(); });
 $('sndBtn').addEventListener('click', function(){
   S.sound = !S.sound; store('gmt_quiz_sound', S.sound ? '1' : '0'); paintHeader(); if (S.sound) { sTap(); startMusic(); } else { stopMusic(); }
+});
+/* Restart (QUIZ1.md "Restart and site button"): 1 tap on the result or with under 2 answers, else a confirm. */
+function restart(){ closeMenu(); S.answers = []; S.ranked = null; S.idx = 0; S.screen = 'intro'; render(); toTop(); stage.focus({preventScroll: true}); }
+$('rstBtn').addEventListener('click', function(){
+  if (S.busy || document.querySelector('.sheet')) return;
+  if (S.screen !== 'chapter' || S.answers.length < 2) { restart(); return; }
+  var u = U(), keep = h('button', {class: 'btn', type: 'button', text: u.keepGoing}), go2 = h('button', {class: 'btn soft', type: 'button', text: u.restart});
+  var tt = h('h2', {id: 'rstT', text: u.restartTitle});
+  var box = h('div', {class: 'sheet', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'rstT'}, [h('div', {class: 'sheetin'}, [tt, h('p', {text: u.restartLine}), keep, go2])]);
+  function shut(){ document.removeEventListener('keydown', esc); if (box.parentNode) box.parentNode.removeChild(box); }
+  function esc(e){ if (e.key === 'Escape') { shut(); $('rstBtn').focus(); } }
+  keep.addEventListener('click', function(){ shut(); $('rstBtn').focus(); });
+  go2.addEventListener('click', function(){ shut(); restart(); });
+  box.addEventListener('click', function(e){ if (e.target === box) shut(); });
+  document.addEventListener('keydown', esc);
+  document.body.appendChild(box); keep.focus({preventScroll: true});
 });
 function setHg(on, lvl, last){
   var g = $('hg'); g.classList.toggle('on', on);
@@ -583,6 +603,7 @@ function loadS(){
 }
 function render(){
   saveS(); stopFx(); stage.innerHTML = '';
+  $('rstBtn').hidden = S.screen === 'intro';
   if (S.screen === 'intro') return intro();
   if (S.screen === 'chapter') return chapter();
   return result();
@@ -707,7 +728,7 @@ function result(){
   card.p = new Promise(function(res){ setTimeout(res, 1600); }).then(function(){ return card === cardNow ? buildCard(r, key) : null; }).then(function(b){ cardNow.blob = b; return b; }, function(){ return null; });
   [top, det, mix, tips, pr, acts].forEach(function(e){ stage.appendChild(e); });
   share.addEventListener('click', function(){ doShare(share, r, key); });
-  again.addEventListener('click', function(){ S.answers = []; S.ranked = null; S.idx = 0; S.screen = 'intro'; render(); toTop(); stage.focus({preventScroll: true}); });
+  again.addEventListener('click', restart);
 }
 
 /* ---------- share card ---------- */

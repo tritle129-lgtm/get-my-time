@@ -61,6 +61,10 @@ p{margin:0 0 14px}
 .c{text-align:center}.c .lead{margin-left:auto;margin-right:auto}
 .button{display:inline-flex;align-items:center;justify-content:center;background:var(--button);color:var(--on-button);font:600 1.1rem/1 inherit;font-family:inherit;text-decoration:none;padding:18px 34px;border-radius:99px;min-height:56px;border:0;cursor:pointer;transition:transform .2s}
 .button:hover{transform:scale(1.03)}
+.button.out{background:transparent;color:var(--link);box-shadow:inset 0 0 0 2px var(--button)}
+.acts{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+@media(max-width:520px){.acts .button{width:100%}}
+.quizcard .qc .go{margin:10px 0 0}
 .button.ghost{background:transparent;color:var(--link);box-shadow:inset 0 0 0 2px var(--link)}
 :focus-visible{outline:3px solid var(--ring);outline-offset:3px}
 section{padding:clamp(72px,14vh,150px) 0}
@@ -173,7 +177,7 @@ html{scroll-behavior:auto}
 <img class="hg" src="img/hg_calm.png" alt="" width="220" height="220">
 <h1>Get your evenings back.</h1>
 <p class="lead">Lost another hour to the scroll? GMT gives you a 10-second pause, shows what the time costs, and stops the app at your limit.</p>
-<p><a class="button" href="get/">Get the app</a></p>
+<p class="acts"><a class="button" href="get/">Get the app</a><a class="button out" href="quiz/?lang=en">Take the story quiz</a></p>
 <p class="small">Free to start. No account. Your data stays on your phone.</p>
 </div></section>
 <section><div class="wrap">
@@ -272,7 +276,7 @@ html{scroll-behavior:auto}
 <h3>Where is my data?</h3>
 <p>On your phone. GMT needs no account, and it sends nothing out.</p>
 </div></section>
-<section class="quizcard pt0"><div class="wrap narrow"><a class="qc" href="quiz/?lang=en"><strong>What kind of time animal are you?</strong><span>A calm storybook quiz about one day.</span><span class="go">Take the story quiz →</span></a></div></section>
+<section class="quizcard pt0"><div class="wrap narrow"><div class="qc"><strong>What kind of time animal are you?</strong><span>A calm storybook quiz about one day.</span><p class="go"><a class="button out" href="quiz/?lang=en">Take the story quiz</a></p></div></div></section>
 <section class="fromblog pt0"><div class="wrap narrow">
 <h2 class="h2s">From the blog</h2><ul>
 <li><a href="blog/get-home-on-time-the-scroll-hour-that-keeps-you-at-work/">Get home on time: the scroll hour that keeps you at work</a></li>
