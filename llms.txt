@@ -39,6 +39,7 @@
 - [How to use your phone less and take your time back](https://tritle129-lgtm.github.io/get-my-time/use-your-phone-less/): To use your phone less, start with one app and add one small stop to it. Small, steady changes last longer than big rules, and your calls, messages and maps keep working.
 - [An app blocker for Android and iPhone that starts with a pause](https://tritle129-lgtm.github.io/get-my-time/app-blocker-android-iphone/): Get My Time is an app blocker for Android and iPhone: it limits the apps you pick, and with Golden Sand it can block one outright. It starts with a short pause, not a hard lock.
 - [A screen time alternative that does more than count minutes](https://tritle129-lgtm.github.io/get-my-time/more-than-screen-time-minutes/): Your phone's own screen time tools count your minutes. Get My Time adds the three things that help you act: a short pause, what your time costs, and a stop at your limit.
+- [A one sec alternative with 2 free apps](https://tritle129-lgtm.github.io/get-my-time/one-sec-alternative/): Get My Time is an app like one sec for Android and iPhone. It puts a 10-second pause before the apps you pick, and 2 apps are free. It also stops an app at your daily limit and shows what your time costs you.
 
 ## Blog (a short post every week)
 
@@ -76,6 +77,7 @@
 - [ลดเวลาเล่นมือถือ ทำยังไงดี](https://tritle129-lgtm.github.io/get-my-time/th/use-your-phone-less/)
 - [แอปล็อกแอป แอปบล็อกแอป สำหรับ Android และ iPhone](https://tritle129-lgtm.github.io/get-my-time/th/app-blocker-android-iphone/)
 - [มีอะไรที่ดีกว่าตัวเช็กเวลาหน้าจอในมือถือไหม](https://tritle129-lgtm.github.io/get-my-time/th/more-than-screen-time-minutes/)
+- [แอปคล้าย one sec ที่ใช้ฟรี 2 แอป](https://tritle129-lgtm.github.io/get-my-time/th/one-sec-alternative/)
 - [เอาเวลาของคุณกลับมา](https://tritle129-lgtm.github.io/get-my-time/th/blog/)
 - [ตื่นเช้า เห็นหน้าคน ก่อน⁠หน้า⁠จอ](https://tritle129-lgtm.github.io/get-my-time/th/blog/mornings-let-the-first-face-you-see-be-a-person/)
 - [แอปช่วยเลิกไถมือถือ: Get My Time ทำ⁠อะไร⁠บ้าง](https://tritle129-lgtm.github.io/get-my-time/th/blog/an-app-to-help-you-scroll-less-what-get-my-time-does/)
