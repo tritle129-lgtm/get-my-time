@@ -128,8 +128,12 @@ p{margin:0}
 /* result */
 .zi{opacity:0;animation:zi .8s cubic-bezier(.2,.9,.3,1.15) forwards;animation-delay:calc(var(--i,0)*.14s)}
 @keyframes zi{from{opacity:0;transform:scale(.6) translateY(14px)}to{opacity:1;transform:none}}
-.emblem{width:210px;height:210px;margin:6px auto 4px;display:block}
+.emblem{position:relative;width:calc(100% - 14px);max-width:400px;aspect-ratio:880/601;margin:6px auto 18px;border-radius:6px;border:3px solid var(--gold);overflow:hidden;background:#FFF4DC;
+  box-shadow:0 0 0 5px #FFF6E2,0 0 0 7.5px var(--gold),0 12px 24px rgba(70,45,10,.28)}
 .emblem svg{width:100%;height:100%;display:block}
+.emblem img{width:100%;height:100%;display:block;mix-blend-mode:multiply;transform-origin:50% 92%;animation:breath 5s ease-in-out infinite}
+.emblem canvas{position:absolute;pointer-events:none}
+@keyframes breath{0%,100%{transform:none}50%{transform:scale(1.012,1.018)}}
 .rname{font-size:30px;margin-top:6px}
 .tag{font-family:var(--serif);font-style:italic;color:var(--ink2);margin-top:6px;font-size:18px}
 .part{margin-top:18px}
@@ -297,6 +301,9 @@ function svgAnimal(key){
   var c = colorsFor(key);
   return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240"><defs><radialGradient id="pa' + key + '"><stop offset="0" stop-color="' + c[1] + '"/><stop offset="1" stop-color="' + c[0] + '"/></radialGradient></defs><path d="M120 24C180 22 218 70 214 124S170 216 116 214 24 170 28 112 66 26 120 24Z" fill="url(#pa' + key + ')" opacity=".9"/></svg>';
 }
+// Each result picture and the part of it that moves: [particles, left %, top %, width %, height %].
+var ALIVE = {cat: ['cup', 7, 8, 22, 34], owl: ['lamp', 76, 14, 20, 56], bunny: ['clover', 0, 0, 100, 86], deer: ['autumn', 0, 0, 100, 86], squirrel: ['autumn', 0, 0, 100, 86], turtle: ['sunny', 8, 4, 84, 66]};
+function animalSrc(key){ return 'img/' + key + '.webp'; }
 function svgMini(key){
   if (ART && ART.mini) { try { return ART.mini(key); } catch (e) {} }
   var c = colorsFor(key);
@@ -429,13 +436,18 @@ var PT = {
   embers:{n:20, mk:function(w,h){ return {x:R(0,w), y:R(h*.4,h), vx:R(-6,6), vy:-R(14,34), s:R(1.6,3.2), a:.95, k:'dot', c:'255,150,60', wob:8, fade:1, tw:R(1,3)}; }},
   sparks:{n:12, mk:function(w,h){ return {x:R(0,w), y:R(h*.4,h), vx:R(-8,8), vy:-R(30,60), s:R(2.5,4.5), a:.95, k:'spark', c:'255,210,120', fade:1, tw:R(3,6)}; }},
   fireflies:{n:16, mk:function(w,h){ return {x:R(0,w), y:R(h*.3,h), vx:R(-4,4), vy:R(-3,3), s:R(2.5,4), a:.95, k:'dot', c:'225,255,140', wob:20, wobY:10, tw:R(1,2.2), glow:1}; }},
+  cup:{n:9, mk:function(w,h){ return {x:w*R(.35,.65), y:R(0,h), vx:0, vy:-R(9,15), s:R(6,11), a:.3, k:'blob', c:'176,146,120', wob:5, fade:1}; }},
+  lamp:{n:12, mk:function(w,h){ return {x:w*R(.3,.7), y:R(0,h), vx:0, vy:-R(5,11), s:R(1.6,3), a:.95, k:'dot', c:'240,165,50', wob:8, fade:1, tw:R(1,2.4), glow:1}; }},
+  clover:{n:7, mk:function(w,h){ return {x:R(0,w), y:R(0,h), vx:R(5,12), vy:R(6,13), s:R(3,5), a:.7, k:'petal', c:Math.random()<.6?'120,160,90':'226,170,90', wob:12, rot:R(0,6)}; }},
+  autumn:{n:8, mk:function(w,h){ return {x:R(0,w), y:R(0,h), vx:R(6,14), vy:R(8,16), s:R(3,5.5), a:.75, k:'petal', c:Math.random()<.6?'206,134,62':'232,150,140', wob:14, rot:R(0,6)}; }},
+  sunny:{n:14, mk:function(w,h){ return {x:R(0,w), y:R(0,h*.8), vx:R(-2,2), vy:-R(2,6), s:R(1.6,3), a:.8, k:'dot', c:'238,172,60', tw:R(.8,2), wob:6}; }},
   stars:{n:34, mk:function(w,h){ return {x:R(0,w), y:R(0,h*.7), vx:0, vy:0, s:R(1.5,4), a:.95, k:'spark', c:'255,246,210', tw:R(1,3)}; }}
 };
 function Fx(canvas, spec){
   var ctx = canvas.getContext('2d'), dpr = Math.min(window.devicePixelRatio || 1, 2), W = 0, H = 0, ps = [], raf = 0, vis = true, last = 0, t = 0, shoot = null, nextShoot = 5;
   var def = PT[spec.particles] || PT.motes;
   function size(){
-    var r = canvas.getBoundingClientRect(); W = r.width; H = r.height;
+    W = canvas.clientWidth; H = canvas.clientHeight;
     canvas.width = Math.max(1, Math.round(W * dpr)); canvas.height = Math.max(1, Math.round(H * dpr));
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ps = []; for (var i = 0; i < def.n; i++) { var p = def.mk(W, H); p.ph = R(0, 6.28); ps.push(p); }
@@ -515,7 +527,7 @@ function Fx(canvas, spec){
   document.addEventListener('visibilitychange', onVis);
   var io = null, ro = null;
   if (window.IntersectionObserver) { io = new IntersectionObserver(function(es){ vis = es[0].isIntersecting; if (vis) run(); }); io.observe(canvas); }
-  if (window.ResizeObserver) { ro = new ResizeObserver(function(){ var r = canvas.getBoundingClientRect(); if (Math.abs(r.width - W) > 1) size(); }); ro.observe(canvas); }
+  if (window.ResizeObserver) { ro = new ResizeObserver(function(){ if (Math.abs(canvas.clientWidth - W) > 1) size(); }); ro.observe(canvas); }
   return {destroy: function(){ vis = false; if (raf) cancelAnimationFrame(raf); raf = 0; document.removeEventListener('visibilitychange', onVis); if (io) io.disconnect(); if (ro) ro.disconnect(); }};
 }
 function stopFx(){ if (fx) { fx.destroy(); fx = null; } }
@@ -647,7 +659,7 @@ function go(screen, idx){
   var u = U(), tod, motif, eyebrow, title, line;
   if (screen === 'chapter') {
     var ch = T().chapters[idx]; tod = ch.timeOfDay; motif = idx + 1; eyebrow = u.chapterEyebrow.replace('{n}', pad(idx + 1)); title = ch.title; line = ch.bridge;
-  } else { tod = 'night'; motif = 19; eyebrow = u.resultEyebrow; title = u.resultBridge.title; line = u.resultBridge.line; S.ranked = scoreAnswers(S.answers, C.weights, C.animalOrder, C.tieOrder); }
+  } else { tod = 'night'; motif = 19; eyebrow = u.resultEyebrow; title = u.resultBridge.title; line = u.resultBridge.line; S.ranked = scoreAnswers(S.answers, C.weights, C.animalOrder, C.tieOrder); new Image().src = animalSrc(S.ranked[0]); }
   bridge({tod: tod, motif: motif, eyebrow: eyebrow, title: title, line: line}, function(){ S.screen = screen; S.idx = idx; render(); toTop(); stage.focus({preventScroll: true}); if (screen === 'result') sBowl(); });
 }
 
@@ -685,7 +697,10 @@ function result(){
   if (!S.ranked) S.ranked = scoreAnswers(S.answers, C.weights, C.animalOrder, C.tieOrder);
   var key = S.ranked[0], r = resFor(key), i = 0;
   function zi(el){ el.classList.add('zi'); el.style.setProperty('--i', String(i++)); return el; }
-  var em = h('div', {class: 'emblem'}); em.innerHTML = svgAnimal(key); em.setAttribute('role', 'img'); em.setAttribute('aria-label', r.name);
+  var em = h('div', {class: 'emblem'}), pic = h('img', {src: animalSrc(key), alt: ''}), live = h('canvas'), mv = ALIVE[key];
+  pic.onerror = function(){ stopFx(); em.innerHTML = svgAnimal(key); };
+  live.style.cssText = 'left:' + mv[1] + '%;top:' + mv[2] + '%;width:' + mv[3] + '%;height:' + mv[4] + '%';
+  em.appendChild(pic); em.appendChild(live); em.setAttribute('role', 'img'); em.setAttribute('aria-label', r.name);
   var top = h('section', {class: 'card center'}, [zi(em), zi(h('h1', {class: 'rname', text: r.name})), zi(h('p', {class: 'tag', text: r.tagline}))]);
   var det = h('section', {class: 'card'});
   [['meaning', 'meaning', 'part'], ['colorEnergy', 'colorEnergy', 'part'], ['dailyLife', 'dailyLife', 'part'], ['gifts', 'gifts', 'part'], ['gentle', 'gentleNote', 'part gentle']].forEach(function(p){
@@ -727,6 +742,7 @@ function result(){
   // Drawn after the reveal settles, so it never competes with the zoom-in (a tap before then waits for it).
   card.p = new Promise(function(res){ setTimeout(res, 1600); }).then(function(){ return card === cardNow ? buildCard(r, key) : null; }).then(function(b){ cardNow.blob = b; return b; }, function(){ return null; });
   [top, det, mix, tips, pr, acts].forEach(function(e){ stage.appendChild(e); });
+  fx = Fx(live, {particles: mv[0], light: 'none'});
   share.addEventListener('click', function(){ doShare(share, r, key); });
   again.addEventListener('click', restart);
 }
@@ -762,13 +778,13 @@ function buildCard(r, key){
   }
   var urls = [];
   function svgImg(svg){ var url = URL.createObjectURL(new Blob([svg], {type: 'image/svg+xml'})); urls.push(url); return loadImg(url).catch(function(){ return null; }); }
-  var sceneP, animP;
+  var sceneP, animP, picP = loadImg(animalSrc(key)).catch(function(){ return null; });
   try { sceneP = svgImg(sized(svgScene(SCN[key] || 16), 820, 560)); } catch (e) { sceneP = Promise.resolve(null); }
   try { animP = svgImg(sized(svgAnimal(key), 560, 560)); } catch (e) { animP = Promise.resolve(null); }
   var hgP = loadImg('../img/hg_calm.png').catch(function(){ return null; });
-  return Promise.all([ready, sceneP, animP, hgP]).then(function(a){
+  return Promise.all([ready, sceneP, animP, hgP, picP]).then(function(a){
     urls.forEach(function(v){ URL.revokeObjectURL(v); });
-    var scene = a[1], em = a[2], hg = a[3];
+    var scene = a[1], em = a[2], hg = a[3], pic = a[4];
     function rr(px, py, w, hh, rad){ x.beginPath(); if (x.roundRect) x.roundRect(px, py, w, hh, rad); else x.rect(px, py, w, hh); }
     function mix(c1, c2, t){ function p(c){ c = c.replace('#', ''); if (c.length === 3) c = c.replace(/./g, '$&$&'); return [0, 2, 4].map(function(i){ return parseInt(c.substr(i, 2), 16); }); } var A = p(c1), B = p(c2); return 'rgb(' + A.map(function(v, i){ return Math.round(v + (B[i] - v) * t); }).join(',') + ')'; }
     var seed = 7; function rnd(){ seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
@@ -822,11 +838,14 @@ function buildCard(r, key){
     var AX = PX, AY = 192, AW = PW, AH = 560;
     x.save(); rr(AX, AY, AW, AH, 14); x.clip();
     var sg = x.createLinearGradient(0, AY, 0, AY + AH); sg.addColorStop(0, col[1]); sg.addColorStop(1, col[0]); x.fillStyle = sg; x.fillRect(AX, AY, AW, AH);
-    if (scene) x.drawImage(scene, AX, AY, AW, AH);
-    var vg = x.createRadialGradient(AX + AW / 2, AY + AH * .5, AH * .35, AX + AW / 2, AY + AH * .5, AW * .66); vg.addColorStop(0, 'rgba(10,8,30,0)'); vg.addColorStop(1, 'rgba(10,8,30,.5)'); x.fillStyle = vg; x.fillRect(AX, AY, AW, AH);
-    var sh = x.createRadialGradient(AX + AW / 2, AY + AH - 74, 6, AX + AW / 2, AY + AH - 74, 190); sh.addColorStop(0, 'rgba(15,10,30,.5)'); sh.addColorStop(1, 'rgba(15,10,30,0)');
-    x.save(); x.translate(0, AY + AH - 74); x.scale(1, .22); x.translate(0, -(AY + AH - 74)); x.fillStyle = sh; x.fillRect(AX, AY + AH - 74 - 200, AW, 400); x.restore();
-    if (em) { x.save(); x.shadowColor = 'rgba(10,8,30,.35)'; x.shadowBlur = 24; x.shadowOffsetY = 8; x.drawImage(em, AX + AW / 2 - 235, AY + AH - 470, 470, 470); x.restore(); }
+    if (pic) { x.fillStyle = '#FFF4DC'; x.fillRect(AX, AY, AW, AH); x.save(); x.globalCompositeOperation = 'multiply'; x.drawImage(pic, AX, AY, AW, AH); x.restore(); }
+    else if (scene) x.drawImage(scene, AX, AY, AW, AH);
+    if (!pic) {
+      var vg = x.createRadialGradient(AX + AW / 2, AY + AH * .5, AH * .35, AX + AW / 2, AY + AH * .5, AW * .66); vg.addColorStop(0, 'rgba(10,8,30,0)'); vg.addColorStop(1, 'rgba(10,8,30,.5)'); x.fillStyle = vg; x.fillRect(AX, AY, AW, AH);
+      var sh = x.createRadialGradient(AX + AW / 2, AY + AH - 74, 6, AX + AW / 2, AY + AH - 74, 190); sh.addColorStop(0, 'rgba(15,10,30,.5)'); sh.addColorStop(1, 'rgba(15,10,30,0)');
+      x.save(); x.translate(0, AY + AH - 74); x.scale(1, .22); x.translate(0, -(AY + AH - 74)); x.fillStyle = sh; x.fillRect(AX, AY + AH - 74 - 200, AW, 400); x.restore();
+      if (em) { x.save(); x.shadowColor = 'rgba(10,8,30,.35)'; x.shadowBlur = 24; x.shadowOffsetY = 8; x.drawImage(em, AX + AW / 2 - 235, AY + AH - 470, 470, 470); x.restore(); }
+    }
     x.restore();
     rr(AX, AY, AW, AH, 14); x.strokeStyle = gold; x.lineWidth = 6; x.stroke(); rr(AX + 8, AY + 8, AW - 16, AH - 16, 8); x.lineWidth = 1.5; x.globalAlpha = .85; x.stroke(); x.globalAlpha = 1;
     // type bar
