@@ -40,8 +40,10 @@
     var ua = navigator.userAgent;
     var ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
     var url = ios ? (IOS_LIVE ? APPLE : null) : /Android/.test(ua) ? PLAY : null;
+    // WIN1-AU: on iPhone these apps' own browsers can show a blank page for an App Store link, so stay here and say what to search
+    var trap = ios && /Instagram|Barcelona|FBAN|FBAV|musical_ly|BytedanceWebview/.test(ua);
     if (!IOS_LIVE) document.documentElement.classList.add("no-ios");
-    if (url) { document.documentElement.classList.add("phone", ios ? "is-ios" : "is-android"); location.replace(url); }
+    if (url) { document.documentElement.classList.add("phone", ios ? "is-ios" : "is-android"); if (trap) document.documentElement.classList.add("trap"); else location.replace(url); }
     document.addEventListener("DOMContentLoaded", function () {
       document.getElementById("appstore").href = APPLE;
       document.getElementById("play").href = PLAY;
@@ -73,7 +75,10 @@
   .scan p { margin: 0; color: var(--muted); }
   .opening { display: none; color: var(--muted); margin: 0 0 20px; }
   .phone .opening { display: block; }
-  .phone .scan { display: none; }
+  .phone .scan, .trap .opening { display: none; }
+  .search { display: none; background: var(--card); border-radius: 18px; padding: 16px; margin: 0 0 20px; }
+  .search b { display: block; font-size: 1.25rem; }
+  .trap .search { display: block; }
   .note { color: var(--muted); font-size: 0.95rem; margin: 4px 0 0; }
   .soon { display: none; color: var(--muted); margin: 0 0 12px; }
   .no-ios .soon { display: block; }
@@ -97,6 +102,7 @@
   <p class="opening"><span class="t" lang="en">Opening the store… If it doesn't open, tap the button.</span><span class="t" lang="th">กำลังเปิดหน้าโหลดแอป… ถ้าไม่เปิดเอง แตะปุ่มนี้ได้เลย</span></p>
   <a class="store appstore" id="appstore" href="https://apps.apple.com/app/id6823900088"><span class="t" lang="en">Download on the App Store</span><span class="t" lang="th">โหลดจาก App Store</span></a>
   <a class="store play" id="play" href="https://play.google.com/store/apps/details?id=com.tritle.getmytime"><span class="t" lang="en">Get it on Google Play</span><span class="t" lang="th">โหลดจาก Google Play</span></a>
+  <p class="search"><span class="t" lang="en">If it doesn't open, go to the App Store and search:</span><span class="t" lang="th">ถ้าไม่เปิด ให้เข้า App Store แล้วค้นหา</span><b>Get My Time</b></p>
   <p class="note"><span class="t" lang="en">Free to start. No account. Your data stays on your phone.</span><span class="t" lang="th">เริ่มใช้ฟรี ไม่ต้องสมัครบัญชี ข้อมูลอยู่ในมือถือของคุณ (แอปมีทั้งภาษาไทยและอังกฤษ)</span></p>
   <p class="soon">Coming soon on iPhone.</p>
   <div class="scan">
