@@ -33,12 +33,15 @@
       if (IOS_PT) APPLE = "https://apps.apple.com/app/apple-store/id6823900088?pt=" + IOS_PT + "&ct=" + s + "&mt=8";
     }
     if (s === "challenge") document.documentElement.classList.add("invited"); // CHAL1: shows how to join, the store page can't
-    if (/^th/i.test(navigator.language)) document.documentElement.classList.add("th");
+    if (/^th/i.test(navigator.language)) {
+      document.documentElement.classList.add("th");
+      document.documentElement.lang = "th";
+    }
     var ua = navigator.userAgent;
     var ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
     var url = ios ? (IOS_LIVE ? APPLE : null) : /Android/.test(ua) ? PLAY : null;
     if (!IOS_LIVE) document.documentElement.classList.add("no-ios");
-    if (url) { document.documentElement.classList.add("phone"); location.replace(url); }
+    if (url) { document.documentElement.classList.add("phone", ios ? "is-ios" : "is-android"); location.replace(url); }
     document.addEventListener("DOMContentLoaded", function () {
       document.getElementById("appstore").href = APPLE;
       document.getElementById("play").href = PLAY;
@@ -71,9 +74,12 @@
   .opening { display: none; color: var(--muted); margin: 0 0 20px; }
   .phone .opening { display: block; }
   .phone .scan { display: none; }
+  .note { color: var(--muted); font-size: 0.95rem; margin: 4px 0 0; }
   .soon { display: none; color: var(--muted); margin: 0 0 12px; }
   .no-ios .soon { display: block; }
   .no-ios .appstore { display: none; }
+  .is-android .appstore, .is-ios .play { display: none; }
+  html:not(.th) .t[lang=th], .th .t[lang=en] { display: none; }
   .join { display: none; background: var(--card); border-radius: 18px; padding: 16px; margin: 0 0 20px; }
   .invited:not(.th) .join[lang=en], .invited.th .join[lang=th] { display: block; }
   .join b { display: block; margin-bottom: 4px; }
@@ -85,18 +91,19 @@
 <main>
   <img class="icon" src="icon.png" alt="">
   <h1>Get My Time</h1>
-  <p class="lead">Get your evenings back.</p>
+  <p class="lead"><span class="t" lang="en">Get your evenings back.</span><span class="t" lang="th">เอาเวลาตอนเย็นของคุณคืนมา</span></p>
   <p class="join" lang="en"><b>A friend invited you to cut down together for 7 days</b>Get the app and pick one app to limit. On Home, tap that app, then "Challenge a friend". Your 7 days start, and you can tell your friend you're in.</p>
   <p class="join" lang="th"><b>เพื่อนชวนคุณลดเวลาด้วยกัน 7 วัน</b>โหลดแอป แล้วเลือกแอปที่อยากลดเวลา ที่หน้าแรก แตะแอปนั้น แล้วแตะ "ท้าเพื่อน" เริ่มนับ 7 วันทันที และส่งบอกเพื่อนได้เลย</p>
-  <p class="opening">Opening the store…</p>
-  <a class="store appstore" id="appstore" href="https://apps.apple.com/app/id6823900088">Download on the App Store</a>
-  <a class="store" id="play" href="https://play.google.com/store/apps/details?id=com.tritle.getmytime">Get it on Google Play</a>
+  <p class="opening"><span class="t" lang="en">Opening the store… If it doesn't open, tap the button.</span><span class="t" lang="th">กำลังเปิดหน้าโหลดแอป… ถ้าไม่เปิดเอง แตะปุ่มนี้ได้เลย</span></p>
+  <a class="store appstore" id="appstore" href="https://apps.apple.com/app/id6823900088"><span class="t" lang="en">Download on the App Store</span><span class="t" lang="th">โหลดจาก App Store</span></a>
+  <a class="store play" id="play" href="https://play.google.com/store/apps/details?id=com.tritle.getmytime"><span class="t" lang="en">Get it on Google Play</span><span class="t" lang="th">โหลดจาก Google Play</span></a>
+  <p class="note"><span class="t" lang="en">Free to start. No account. Your data stays on your phone.</span><span class="t" lang="th">เริ่มใช้ฟรี ไม่ต้องสมัครบัญชี ข้อมูลอยู่ในมือถือของคุณ (แอปมีทั้งภาษาไทยและอังกฤษ)</span></p>
   <p class="soon">Coming soon on iPhone.</p>
   <div class="scan">
     <img src="qr.svg" alt="QR code for this page">
-    <p>On a computer? Scan this with your phone's camera.</p>
+    <p><span class="t" lang="en">On a computer? Scan this with your phone's camera.</span><span class="t" lang="th">เปิดในคอมอยู่ใช่ไหม สแกนด้วยกล้องมือถือได้เลย</span></p>
   </div>
-  <footer><a href="../">About GMT</a> · <a href="../privacy.html">Privacy</a></footer>
+  <footer><a class="t" lang="en" href="../">About GMT</a><a class="t" lang="th" href="../th/">เกี่ยวกับ GMT</a> · <a href="../privacy.html"><span class="t" lang="en">Privacy</span><span class="t" lang="th">ความเป็นส่วนตัว</span></a></footer>
 </main>
 </body>
 </html>
