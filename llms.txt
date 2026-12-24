@@ -6,7 +6,7 @@
 - App Store: https://apps.apple.com/app/id6823900088
 - One link for both phones: https://tritle129-lgtm.github.io/get-my-time/get/
 - No account. No ads. Your data stays on your phone. Made by one developer in Thailand. On Google Play and the App Store.
-- The app screens are in English; the site is in English and Thai.
+- The app is in English and Thai. So is the site.
 
 ## Sand (free) and Golden Sand
 
@@ -26,8 +26,10 @@
 ## Prices (Thai baht; a store may show another currency)
 
 - Sand: Free
-- Golden Sand, Monthly: ฿39 a month (฿49 on iPhone)
+- Golden Sand, Monthly: ฿39 a month (฿49 on iPhone). Starts with 1 free week
 - Golden Sand, Yearly: ฿400 a year (฿399 on iPhone)
+
+The free week is for people new to Golden Sand. To pay nothing, cancel in your store at least 1 day before it ends. If you do not cancel, you pay the Monthly price every month until you do.
 
 ## Questions answered
 
