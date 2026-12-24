@@ -20,7 +20,7 @@
 - Why you open apps: Sand a count; Golden Sand every reason
 - Badges and streak: Sand some; Golden Sand all
 - Block an app for hours or on a schedule: Sand -; Golden Sand yes
-- Break reminder: Sand -; Golden Sand yes
+- Break reminder: Sand 15 min; Golden Sand you pick the time
 - Export your data (CSV and PDF): Sand -; Golden Sand yes
 
 ## Prices (Thai baht; a store may show another currency)
@@ -41,6 +41,7 @@
 - [A screen time alternative that does more than count minutes](https://tritle129-lgtm.github.io/get-my-time/more-than-screen-time-minutes/): Your phone's own screen time tools count your minutes. Get My Time adds the three things that help you act: a short pause, what your time costs, and a stop at your limit.
 - [What is your scrolling worth? A screen time cost calculator](https://tritle129-lgtm.github.io/get-my-time/screen-time-cost-calculator/): One hour a day on your phone is 365 hours a year, about 15 full days. If an hour is worth $10 to you, that comes to $3,650 a year.
 - [A one sec alternative with 2 free apps](https://tritle129-lgtm.github.io/get-my-time/one-sec-alternative/): Get My Time is an app like one sec for Android and iPhone. It puts a 10-second pause before the apps you pick, and 2 apps are free. It also stops an app at your daily limit and shows what your time costs you.
+- [An app that shows what your scrolling is worth in money](https://tritle129-lgtm.github.io/get-my-time/app-that-shows-scrolling-in-money/): Get My Time shows what your time in an app is worth in money, on Android and iPhone. You set what 1 hour of your time is worth. The app does the math each day and shows it before the app you picked opens. It is free for 2 apps.
 
 ## Blog (a short post every week)
 
@@ -80,6 +81,7 @@
 - [มีอะไรที่ดีกว่าตัวเช็กเวลาหน้าจอในมือถือไหม](https://tritle129-lgtm.github.io/get-my-time/th/more-than-screen-time-minutes/)
 - [เวลาที่ไถมือถือมีค่าเท่าไร ลองคำนวณดู](https://tritle129-lgtm.github.io/get-my-time/th/screen-time-cost-calculator/)
 - [แอปคล้าย one sec ที่ใช้ฟรี 2 แอป](https://tritle129-lgtm.github.io/get-my-time/th/one-sec-alternative/)
+- [แอปที่บอกว่าเวลาไถมือถือของคุณมีค่ากี่บาท](https://tritle129-lgtm.github.io/get-my-time/th/app-that-shows-scrolling-in-money/)
 - [เอาเวลาของคุณกลับมา](https://tritle129-lgtm.github.io/get-my-time/th/blog/)
 - [ตื่นเช้า เห็นหน้าคน ก่อน⁠หน้า⁠จอ](https://tritle129-lgtm.github.io/get-my-time/th/blog/mornings-let-the-first-face-you-see-be-a-person/)
 - [แอปช่วยเลิกไถมือถือ: Get My Time ทำ⁠อะไร⁠บ้าง](https://tritle129-lgtm.github.io/get-my-time/th/blog/an-app-to-help-you-scroll-less-what-get-my-time-does/)
