@@ -188,6 +188,11 @@ noscript p{position:relative;z-index:3;text-align:center;padding:30px 16px}
   #bridge .ring,#bridge .shim,#bridge .dust{display:none}
 }
 </style>
+<script>
+// A friend's shared result (quiz/s/) arrives as ?from=<animal>; counted apart, so we see how many friends come.
+var FROM = (/[?&]from=(cat|owl|bunny|deer|squirrel|turtle)\b/.exec(location.search) || [])[1] || '';
+if (FROM) window.goatcounter = {path: function(p){ return p + '?from=' + FROM; }};
+</script>
 <script data-goatcounter="https://getmytime2026.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body data-tod="day">
@@ -237,6 +242,7 @@ var C = window.QUIZ_COPY, ART = window.QUIZ_ART || null;
 var LANGS = ['en','ja','th','zh'];
 var HTML_LANG = {en:'en', ja:'ja', th:'th', zh:'zh-Hant'};
 var URL_Q = 'https://tritle129-lgtm.github.io/get-my-time/quiz/';
+function resultUrl(){ return URL_Q + 's/' + S.lang + '-' + S.ranked[0] + '.html'; }
 var reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 var $ = function(id){ return document.getElementById(id); };
 var stage = $('stage'), body = document.body;
@@ -626,7 +632,8 @@ function render(){
 function intro(){
   var u = U(); setTod('day'); setHg(false, 0, false); setTimeout(function(){ sceneImg(1); }, 800);
   stage.appendChild(h('section', {class: 'card center'}, [
-    h('img', {class: 'hgimg', src: '../img/hg_calm.png', alt: '', width: '128', height: '128'}),
+    FROM ? h('div', {class: 'emblem', style: 'max-width:220px;margin-left:auto;margin-right:auto'}, [h('img', {src: animalSrc(FROM), alt: ''})]) : h('img', {class: 'hgimg', src: '../img/hg_calm.png', alt: '', width: '128', height: '128'}),
+    FROM ? h('p', {class: 'tag', style: 'margin:0 0 8px', text: u.invitedBy.replace('{name}', resFor(FROM).name)}) : h('span'),
     h('h1', {text: u.headline}), h('p', {class: 'lead', text: u.invite}),
     h('div', {class: 'stack'}, [h('button', {class: 'btn', type: 'button', id: 'startBtn', text: u.start})])
   ]));
@@ -704,7 +711,9 @@ function result(){
   pic.onerror = function(){ stopFx(); em.innerHTML = svgAnimal(key); };
   live.style.cssText = 'left:' + mv[1] + '%;top:' + mv[2] + '%;width:' + mv[3] + '%;height:' + mv[4] + '%';
   em.appendChild(pic); em.appendChild(live); em.setAttribute('role', 'img'); em.setAttribute('aria-label', r.name);
-  var top = h('section', {class: 'card center'}, [zi(em), zi(h('h1', {class: 'rname', text: r.name})), zi(h('p', {class: 'tag', text: r.tagline}))]);
+  var first = h('button', {class: 'btn soft', type: 'button', style: 'margin-top:16px;width:100%'}, [h('span', {text: u.sendFriend})]);
+  first.addEventListener('click', function(){ sendLink(r); });
+  var top = h('section', {class: 'card center'}, [zi(em), zi(h('h1', {class: 'rname', text: r.name})), zi(h('p', {class: 'tag', text: r.tagline})), zi(first)]);
   var det = h('section', {class: 'card'});
   [['meaning', 'meaning', 'part'], ['colorEnergy', 'colorEnergy', 'part'], ['dailyLife', 'dailyLife', 'part'], ['gifts', 'gifts', 'part'], ['gentle', 'gentleNote', 'part gentle']].forEach(function(p){
     var txt = r[p[1]], hd = u.headings && u.headings[p[0]];
@@ -894,30 +903,48 @@ function buildCard(r, key){
   });
 }
 var card = null;
-function sheet(blob){
+function copyUrl(url){
+  var u = U(), ask = function(){ prompt(u.copyLink, url); };
+  if (navigator.clipboard) navigator.clipboard.writeText(url).then(function(){ toast(u.linkCopied); }, ask); else ask();
+}
+// Dismissed, or a quick second tap: not a failure. A later tap that is refused means the share menu got stuck.
+var lastTry = 0, prevTry = 0;
+function shareTap(){ prevTry = lastTry; lastTry = Date.now(); }
+function shareClosed(e){ return e && (e.name === 'AbortError' || (e.name === 'InvalidStateError' && lastTry - prevTry < 1000)); }
+// Link only, no picture: some apps keep just the picture and drop the link.
+function sendLink(r){
+  shareTap();
+  var url = resultUrl();
+  if (!navigator.share) { copyUrl(url); return; }
+  navigator.share({text: U().shareText.replace('{name}', r.name), url: url}).catch(function(e){ if (!shareClosed(e)) copyUrl(url); });
+}
+function sheet(blob, url){
   var u = U(), href = URL.createObjectURL(blob);
   var im = h('img', {src: href, alt: u.saveShare});
   var dl = h('a', {class: 'btn soft', href: href, download: 'my-time-animal.png', text: u.saveShare});
+  var cp = h('button', {class: 'btn soft', type: 'button', text: u.copyLink, style: 'margin-top:10px'});
+  cp.addEventListener('click', function(){ copyUrl(url); });
   var cl = h('button', {class: 'btn ghost', type: 'button', text: u.close});
-  var box = h('div', {class: 'sheet', role: 'dialog', 'aria-modal': 'true', 'aria-label': u.saveShare}, [h('div', {class: 'sheetin'}, [im, h('p', {text: u.saveHint}), dl, cl])]);
+  var box = h('div', {class: 'sheet', role: 'dialog', 'aria-modal': 'true', 'aria-label': u.saveShare}, [h('div', {class: 'sheetin'}, [im, h('p', {text: u.saveHint}), dl, cp, cl])]);
   function shut(){ if (box.parentNode) box.parentNode.removeChild(box); setTimeout(function(){ URL.revokeObjectURL(href); }, 1000); }
   cl.addEventListener('click', shut); box.addEventListener('click', function(e){ if (e.target === box) shut(); });
   document.body.appendChild(box); cl.focus({preventScroll: true});
 }
-function shareBlob(blob, r){
+function shareBlob(blob, r, url){
   var u = U(), file = new File([blob], 'my-time-animal.png', {type: 'image/png'}), text = u.shareText.replace('{name}', r.name);
   var ok = false; try { ok = !!(navigator.canShare && navigator.share && navigator.canShare({files: [file]})); } catch (e) {}
-  if (!ok) { sheet(blob); return Promise.resolve(); }
-  return navigator.share({files: [file], text: text, url: URL_Q, title: u.pageTitle}).catch(function(e){ if (!e || e.name !== 'AbortError') sheet(blob); });
+  if (!ok) { sheet(blob, url); return Promise.resolve(); }
+  return navigator.share({files: [file], text: text, url: url, title: u.pageTitle}).catch(function(e){ if (!shareClosed(e)) sheet(blob, url); });
 }
 function doShare(btn, r, key){
   if (btn.getAttribute('data-busy')) return;
+  var url = resultUrl(); shareTap();
   // The card is drawn when the result shows, so a tap shares at once (Safari needs the tap to be fresh).
-  if (card && card.key === key && card.lang === S.lang && card.blob) { shareBlob(card.blob, r); return; }
-  btn.setAttribute('data-busy', '1'); var lbl = $('shareLbl'), sp = h('span', {class: 'spin'}); btn.insertBefore(sp, lbl);
+  if (card && card.key === key && card.lang === S.lang && card.blob) { shareBlob(card.blob, r, url); return; }
+  btn.setAttribute('data-busy', '1'); var lbl = btn.firstChild, sp = h('span', {class: 'spin'}); btn.insertBefore(sp, lbl);
   var done = function(){ btn.removeAttribute('data-busy'); if (sp.parentNode) sp.parentNode.removeChild(sp); };
   var p = card && card.key === key && card.lang === S.lang ? card.p : buildCard(r, key);
-  p.then(function(blob){ if (!blob) throw new Error('png'); return shareBlob(blob, r); }).then(done, done);
+  p.then(function(blob){ if (!blob) throw new Error('png'); return shareBlob(blob, r, url); }).then(done, done);
 }
 
 /* ---------- boot ---------- */
