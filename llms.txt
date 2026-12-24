@@ -42,6 +42,7 @@
 - [What is your scrolling worth? A screen time cost calculator](https://tritle129-lgtm.github.io/get-my-time/screen-time-cost-calculator/): One hour a day on your phone is 365 hours a year, about 15 full days. If an hour is worth $10 to you, that comes to $3,650 a year.
 - [A one sec alternative with 2 free apps](https://tritle129-lgtm.github.io/get-my-time/one-sec-alternative/): Get My Time is an app like one sec for Android and iPhone. It puts a 10-second pause before the apps you pick, and 2 apps are free. It also stops an app at your daily limit and shows what your time costs you.
 - [An app that shows what your scrolling is worth in money](https://tritle129-lgtm.github.io/get-my-time/app-that-shows-scrolling-in-money/): Get My Time shows what your time in an app is worth in money, on Android and iPhone. You set what 1 hour of your time is worth. The app does the math each day and shows it before the app you picked opens. It is free for 2 apps.
+- [No Pause Point on your phone? Get a 10-second pause anyway](https://tritle129-lgtm.github.io/get-my-time/pause-point-alternative/): Pause Point is Google's 10-second pause before an app that distracts you. It needs Android 17, but not every phone with Android 17 has it. Get My Time puts a 10-second pause before 2 apps you pick, for free, on Android and iPhone.
 
 ## Blog (a short post every week)
 
@@ -83,6 +84,7 @@
 - [เวลาที่ไถมือถือมีค่าเท่าไร ลองคำนวณดู](https://tritle129-lgtm.github.io/get-my-time/th/screen-time-cost-calculator/)
 - [แอปคล้าย one sec ที่ใช้ฟรี 2 แอป](https://tritle129-lgtm.github.io/get-my-time/th/one-sec-alternative/)
 - [แอปที่บอกว่าเวลาไถมือถือของคุณมีค่ากี่บาท](https://tritle129-lgtm.github.io/get-my-time/th/app-that-shows-scrolling-in-money/)
+- [มือถือไม่มี Pause Point ก็พัก 10 วินาทีก่อนเปิดแอปได้](https://tritle129-lgtm.github.io/get-my-time/th/pause-point-alternative/)
 - [เอาเวลาของคุณกลับมา](https://tritle129-lgtm.github.io/get-my-time/th/blog/)
 - [ตื่นเช้า เห็นหน้าคน ก่อน⁠หน้า⁠จอ](https://tritle129-lgtm.github.io/get-my-time/th/blog/mornings-let-the-first-face-you-see-be-a-person/)
 - [แอปช่วยเลิกไถมือถือ: Get My Time ทำ⁠อะไร⁠บ้าง](https://tritle129-lgtm.github.io/get-my-time/th/blog/an-app-to-help-you-scroll-less-what-get-my-time-does/)
