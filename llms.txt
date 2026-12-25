@@ -2,8 +2,9 @@
 
 > Get My Time (GMT) is a free-to-start app for Android and iPhone that helps you scroll less: it adds a 10-second pause before a limited app opens, shows your screen time as money and days of your year, and stops the app at your daily limit until midnight. No account is needed and your data stays on your phone.
 
-- Google Play: https://play.google.com/store/apps/details?id=com.tritle.getmytime
-- App Store: https://apps.apple.com/app/id6823900088
+- iPhone (iOS 16 or later), App Store: https://apps.apple.com/app/id6823900088
+- Android (7 or later), Google Play: https://play.google.com/store/apps/details?id=com.tritle.getmytime
+- Get My Time (GMT) is a phone app to help you scroll less, for iPhone and Android. It is not "Get My Time - Time Tracking" by GETMYTIME, LLC, an app for work hours.
 - One link for both phones: https://tritle129-lgtm.github.io/get-my-time/get/
 - No account. No ads. Your data stays on your phone. Made by one developer in Thailand. On Google Play and the App Store.
 - The app is in English and Thai. So is the site.
@@ -33,7 +34,7 @@ The free week is for people new to Golden Sand. To pay nothing, cancel in your s
 
 ## Questions answered
 
-- [Scroll less. Get your evenings back.](https://tritle129-lgtm.github.io/get-my-time/): Get My Time is an app to help you scroll less and get back time for dinner, a walk or the person next to you. It gives you a short pause before the apps you pick, shows what your time is worth in money and days, and stops them at your limit.
+- [Scroll less. Get your evenings back.](https://tritle129-lgtm.github.io/get-my-time/): Get My Time is an app for iPhone and Android to help you scroll less. It gives you a short pause before Instagram, TikTok or any app you pick, shows what your time is worth in money and days, and stops the app at your limit. So you get back time for dinner, a walk or the person next to you.
 - [How to stop doomscrolling, starting tonight](https://tritle129-lgtm.github.io/get-my-time/how-to-stop-doom-scrolling/): To stop doomscrolling (also written doom scrolling), add a small pause before you open the feed and give your time a clear end. No strong willpower needed, just a gentle stop in the way.
 - [Where does my phone time go? See what it is worth](https://tritle129-lgtm.github.io/get-my-time/where-does-my-phone-time-go/): Look at one full day, app by app, and you will see where your phone time goes: most of it sits in two or three apps. Then see what that time is worth in money and days of your year.
 - [An app to limit TikTok, Instagram and YouTube time](https://tritle129-lgtm.github.io/get-my-time/app-to-limit-tiktok/): Yes. Get My Time limits the time you spend on TikTok, Instagram, YouTube, Facebook and any app you pick. Set a daily limit, get a short pause before the app opens, and it stops at your limit.
